@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pendaftaran Sengkala Sangkakala</title>
+<style>
+  :root{--bg:#0a0c18;--kartu:#131733;--kartu2:#1a1f45;--ink:#eef0ff;--muted:#9aa1cc;--garis:#2a3068;--emas:#f0c36b;--ungu:#8b7bff;--merah:#ff8a80}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+  .wrap{max-width:540px;margin:0 auto;padding:20px 16px 56px}
+
+  /* Kepala bergaya kubah */
+  .kubah{position:relative;height:210px;border-radius:260px 260px 18px 18px;overflow:hidden;margin-bottom:18px;
+    background:
+      repeating-radial-gradient(circle at 50% 100%, transparent 0 34px, rgba(139,123,255,.22) 35px 36px),
+      radial-gradient(ellipse at 50% 100%, #3a2f8f 0%, #1a1f45 55%, #0f1230 100%)}
+  .kubah::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent 49.6%,rgba(240,195,107,.18) 50%,transparent 50.4%),
+               linear-gradient(60deg,transparent 49.7%,rgba(240,195,107,.10) 50%,transparent 50.3%),
+               linear-gradient(120deg,transparent 49.7%,rgba(240,195,107,.10) 50%,transparent 50.3%)}
+  .kubah .teks{position:absolute;left:0;right:0;bottom:18px;text-align:center;z-index:1;padding:0 12px}
+  .kubah small{display:block;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--emas)}
+  .kubah h1{margin:6px 0 4px;font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:700;font-size:30px;line-height:1.1}
+  .kubah p{margin:0;color:var(--muted);font-size:13px}
+
+  .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:20px}
+  label.f{display:block;font-weight:600;margin:16px 0 6px}
+  label.f:first-child{margin-top:0}
+  input[type=text],input[type=email]{width:100%;font:inherit;padding:13px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu2);color:var(--ink)}
+  input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--ungu);border-color:var(--ungu)}
+  input::placeholder{color:#6b73a6}
+  fieldset{border:0;padding:0;margin:22px 0 0}
+  legend{font-weight:600;padding:0;margin-bottom:8px}
+  .opsi{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--garis);border-radius:10px;margin-bottom:6px;cursor:pointer;background:var(--kartu2)}
+  .opsi:has(input:checked){border-color:var(--emas);background:#2a2650}
+  .opsi input{accent-color:var(--emas);width:18px;height:18px;margin:0}
+  button{font:inherit;cursor:pointer}
+  .utama{width:100%;margin-top:24px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b7bff,#f0c36b);color:#12132b;font-weight:800;font-size:17px}
+  .utama:disabled{opacity:.6}
+  .sekunder{width:100%;margin-top:10px;padding:12px;border:1px solid var(--garis);border-radius:12px;background:transparent;color:var(--ink);font-weight:600}
+  .err{color:var(--merah);font-weight:600;margin-top:14px;min-height:1.2em}
+  details{margin-top:18px;background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:14px 18px}
+  summary{cursor:pointer;font-weight:600;color:var(--emas)}
+
+  .tiket{background:var(--kartu);border:1px solid var(--garis);border-radius:20px;overflow:hidden;text-align:center}
+  .tiket-head{padding:22px 16px 18px;background:radial-gradient(ellipse at 50% 120%,#3a2f8f,#1a1f45 70%)}
+  .tiket-head small{letter-spacing:.28em;font-size:11px;color:var(--emas)}
+  .tiket-head h2{margin:6px 0 0;font-family:ui-serif,Georgia,serif;font-size:26px}
+  .tiket-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .tiket-body{padding:22px 16px 10px}
+  #qr{display:inline-block;padding:14px;background:#fff;border-radius:12px}
+  #qr img,#qr canvas{display:block}
+  .nama{font-size:22px;font-weight:700;margin-top:16px;word-break:break-word}
+  .instansi{color:var(--muted);margin-top:2px;word-break:break-word}
+  .kode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.08em;color:var(--emas);margin-top:8px}
+  .catatan{font-size:13px;color:var(--muted);padding:0 20px 20px}
+  .info{background:#2a2650;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TAMPILAN FORM -->
+  <section id="viewForm" hidden>
+    <div class="kubah">
+      <div class="teks">
+        <small>Konser privat · Dome 360</small>
+        <h1>Sengkala Sangkakala</h1>
+        <p>Pendaftaran peserta</p>
+      </div>
+    </div>
+    <div class="kartu">
+      <form id="form" novalidate>
+        <label class="f" for="nama">Nama</label>
+        <input type="text" id="nama" autocomplete="name" maxlength="100">
+
+        <label class="f" for="instansi">Instansi</label>
+        <input type="text" id="instansi" autocomplete="organization" maxlength="120">
+
+        <label class="f" for="email">Alamat email</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120">
+
+        <fieldset>
+          <legend>Saya bersedia menerima informasi lanjutan dari Waka Entertainment.</legend>
+          <label class="opsi"><input type="radio" name="info" value="Ya"><span>Ya</span></label>
+          <label class="opsi"><input type="radio" name="info" value="Tidak"><span>Tidak</span></label>
+        </fieldset>
+
+        <div class="err" id="err" role="alert"></div>
+        <button class="utama" id="btnDaftar" type="submit">Daftar &amp; dapatkan tiket</button>
+      </form>
+    </div>
+
+    <details>
+      <summary>Sudah daftar tapi lupa tiketnya?</summary>
+      <form id="formCari" novalidate>
+        <label class="f" for="cEmail">Email saat mendaftar</label>
+        <input type="email" id="cEmail" inputmode="email">
+        <label class="f" for="cNama">Nama saat mendaftar</label>
+        <input type="text" id="cNama">
+        <div class="err" id="errCari" role="alert"></div>
+        <button class="sekunder" id="btnCari" type="submit">Cari tiket saya</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- TAMPILAN TIKET -->
+  <section id="viewTiket" hidden>
+    <div class="info" id="infoTiket" hidden></div>
+    <div class="tiket">
+      <div class="tiket-head">
+        <small>E-TIKET</small>
+        <h2>Sengkala Sangkakala</h2>
+        <p>Konser privat · Dome 360</p>
+      </div>
+      <div class="tiket-body">
+        <div id="qr"></div>
+        <div class="nama" id="tNama"></div>
+        <div class="instansi" id="tInstansi"></div>
+        <div class="kode" id="tId"></div>
+      </div>
+      <p class="catatan">Tunjukkan QR ini kepada panitia di pintu masuk. Satu QR hanya berlaku untuk satu kali masuk.</p>
+    </div>
+    <button class="utama" id="btnSimpan" type="button">Simpan sebagai gambar</button>
+    <button class="sekunder" id="btnSalin" type="button">Salin link tiket</button>
+    <button class="sekunder" id="btnLain" type="button">Daftarkan orang lain</button>
+    <p class="catatan" style="text-align:center;margin-top:14px">Simpan gambar tiket atau screenshot layar ini. Jangan bagikan QR ke orang lain.</p>
+  </section>
+
+  <section id="viewMuat" class="kartu" hidden>Memuat…</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const API_URL = "GANTI_DENGAN_URL_WEB_APP"; // URL /exec dari Apps Script
+const NAMA_ACARA = "Sengkala Sangkakala";
+const KUNCI = "tiket_sengkala_sangkakala";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const $ = id => document.getElementById(id);
+let tiketAktif = null;
+
+/* ---------- API ---------- */
+async function api(payload){
+  try{
+    const res = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }catch(e){
+    return {ok:false, message:"Koneksi bermasalah. Periksa internet lalu coba lagi."};
+  }
+}
+
+/* ---------- Tampilan ---------- */
+function tampil(nama){
+  ["viewForm","viewTiket","viewMuat"].forEach(id => $(id).hidden = (id !== nama));
+  window.scrollTo(0,0);
+}
+
+function tampilkanTiket(t, catatan){
+  tiketAktif = t;
+  $("tNama").textContent = t.nama;
+  $("tInstansi").textContent = t.instansi || "";
+  $("tId").textContent = t.id;
+  const qr = $("qr");
+  qr.innerHTML = "";
+  new QRCode(qr, {text:t.id, width:220, height:220, correctLevel:QRCode.CorrectLevel.M});
+  const info = $("infoTiket");
+  if(catatan){ info.textContent = catatan; info.hidden = false; } else { info.hidden = true; }
+  try{ localStorage.setItem(KUNCI, JSON.stringify(t)); }catch(e){}
+  try{ history.replaceState(null, "", "?t=" + encodeURIComponent(t.id)); }catch(e){}
+  tampil("viewTiket");
+}
+
+/* ---------- Simpan gambar ---------- */
+function muatTeks(x, teks, maxLebar, ukuran, gaya){
+  let fs = ukuran;
+  do { x.font = gaya + " " + fs + "px system-ui, sans-serif"; fs -= 2; }
+  while(x.measureText(teks).width > maxLebar && fs > 16);
+}
+
+function simpanGambar(){
+  const qrCanvas = document.querySelector("#qr canvas");
+  if(!qrCanvas || !tiketAktif){ alert("QR belum siap. Coba lagi sebentar."); return; }
+  const W = 700, H = 960;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#0a0c18"; x.fillRect(0,0,W,H);
+  const g = x.createRadialGradient(W/2, 190, 10, W/2, 190, 420);
+  g.addColorStop(0, "#3a2f8f"); g.addColorStop(1, "#131733");
+  x.fillStyle = g; x.fillRect(0,0,W,190);
+  x.textAlign = "center";
+  x.fillStyle = "#f0c36b"; x.font = "600 20px system-ui, sans-serif";
+  x.fillText("E-TIKET", W/2, 50);
+  x.fillStyle = "#ffffff"; x.font = "700 46px Georgia, serif";
+  x.fillText(NAMA_ACARA, W/2, 110);
+  x.fillStyle = "#9aa1cc"; x.font = "400 22px system-ui, sans-serif";
+  x.fillText("Konser privat · Dome 360", W/2, 150);
+  x.fillStyle = "#ffffff"; x.fillRect(135, 225, 430, 430);
+  x.drawImage(qrCanvas, 150, 240, 400, 400);
+  x.fillStyle = "#ffffff";
+  muatTeks(x, tiketAktif.nama, W-80, 44, "700");
+  x.fillText(tiketAktif.nama, W/2, 725);
+  if(tiketAktif.instansi){
+    x.fillStyle = "#9aa1cc";
+    muatTeks(x, tiketAktif.instansi, W-80, 28, "400");
+    x.fillText(tiketAktif.instansi, W/2, 772);
+  }
+  x.fillStyle = "#f0c36b";
+  x.font = "500 32px ui-monospace, Menlo, Consolas, monospace";
+  x.fillText(tiketAktif.id, W/2, 840);
+  x.fillStyle = "#9aa1cc"; x.font = "400 22px system-ui, sans-serif";
+  x.fillText("Satu QR hanya berlaku untuk satu kali masuk", W/2, 910);
+  c.toBlob(blob => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Tiket-" + tiketAktif.id + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, "image/png");
+}
+
+async function salinLink(){
+  const link = location.origin + location.pathname + "?t=" + encodeURIComponent(tiketAktif.id);
+  try{
+    await navigator.clipboard.writeText(link);
+    $("btnSalin").textContent = "Link tersalin ✓";
+  }catch(e){
+    prompt("Salin link tiket ini:", link);
+  }
+}
+
+/* ---------- Event ---------- */
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const err = $("err"); err.textContent = "";
+  const pilih = $("form").querySelector('input[name="info"]:checked');
+  const d = {
+    action:"register",
+    nama: $("nama").value.trim(),
+    instansi: $("instansi").value.trim(),
+    email: $("email").value.trim().toLowerCase(),
+    info: pilih ? pilih.value : ""
+  };
+  if(!d.nama){ err.textContent = "Nama wajib diisi."; return; }
+  if(!d.instansi){ err.textContent = "Instansi wajib diisi."; return; }
+  if(!EMAIL_RE.test(d.email)){ err.textContent = "Format email belum benar. Periksa lagi penulisannya."; return; }
+  if(!d.info){ err.textContent = "Mohon pilih Ya atau Tidak untuk informasi lanjutan."; return; }
+
+  const btn = $("btnDaftar");
+  btn.disabled = true; btn.textContent = "Mengirim…";
+  const res = await api(d);
+  btn.disabled = false; btn.textContent = "Daftar & dapatkan tiket";
+  if(!res.ok){ err.textContent = res.message || "Gagal mendaftar."; return; }
+  tampilkanTiket(res.ticket, res.existing ? "Email ini sudah terdaftar. Berikut tiketmu." : "");
+});
+
+$("formCari").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const err = $("errCari"); err.textContent = "";
+  const email = $("cEmail").value.trim().toLowerCase();
+  const nama = $("cNama").value.trim();
+  if(!email || !nama){ err.textContent = "Isi email dan nama."; return; }
+  const btn = $("btnCari");
+  btn.disabled = true; btn.textContent = "Mencari…";
+  const res = await api({action:"recover", email:email, nama:nama});
+  btn.disabled = false; btn.textContent = "Cari tiket saya";
+  if(!res.ok){ err.textContent = res.message || "Tiket tidak ditemukan."; return; }
+  tampilkanTiket(res.ticket);
+});
+
+$("btnSimpan").addEventListener("click", simpanGambar);
+$("btnSalin").addEventListener("click", salinLink);
+$("btnLain").addEventListener("click", () => {
+  try{ history.replaceState(null, "", location.pathname); }catch(e){}
+  $("form").reset();
+  $("btnSalin").textContent = "Salin link tiket";
+  tampil("viewForm");
+});
+
+/* ---------- Mulai ---------- */
+(async function(){
+  const t = new URLSearchParams(location.search).get("t");
+  if(t){
+    tampil("viewMuat");
+    const res = await api({action:"ticket", id:t});
+    if(res.ok){ tampilkanTiket(res.ticket); return; }
+    tampil("viewForm");
+    $("err").textContent = res.message || "";
+    return;
+  }
+  let simpan = null;
+  try{ simpan = JSON.parse(localStorage.getItem(KUNCI) || "null"); }catch(e){}
+  if(simpan && simpan.id && simpan.nama){
+    tampilkanTiket(simpan, "Kamu sudah terdaftar di perangkat ini. Berikut tiketmu.");
+  }else{
+    tampil("viewForm");
+  }
+})();
+</script>
+</body>
+</html>
