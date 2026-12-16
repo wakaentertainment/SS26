@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Pendaftaran Sengkala Sangkakala</title>
 <style>
-  :root{--bg:#0a0c18;--kartu:#131733;--kartu2:#1a1f45;--ink:#eef0ff;--muted:#9aa1cc;--garis:#2a3068;--emas:#f0c36b;--ungu:#8b7bff;--merah:#ff8a80}
+  :root{--bg:#1a0307;--kartu:#2a050c;--kartu2:#3f0610;--ink:#fff1f0;--muted:#d3a3a8;--garis:#6b1624;--emas:#f0c36b;--ungu:#c0334a;--merah:#ffb4a8}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
@@ -15,8 +15,8 @@
   /* Kepala bergaya kubah */
   .kubah{position:relative;height:210px;border-radius:260px 260px 18px 18px;overflow:hidden;margin-bottom:18px;
     background:
-      repeating-radial-gradient(circle at 50% 100%, transparent 0 34px, rgba(139,123,255,.22) 35px 36px),
-      radial-gradient(ellipse at 50% 100%, #3a2f8f 0%, #1a1f45 55%, #0f1230 100%)}
+      repeating-radial-gradient(circle at 50% 100%, transparent 0 34px, rgba(255,110,125,.22) 35px 36px),
+      radial-gradient(ellipse at 50% 100%, #7a1426 0%, #3f0610 55%, #1a0307 100%)}
   .kubah::after{content:"";position:absolute;inset:0;
     background:linear-gradient(90deg,transparent 49.6%,rgba(240,195,107,.18) 50%,transparent 50.4%),
                linear-gradient(60deg,transparent 49.7%,rgba(240,195,107,.10) 50%,transparent 50.3%),
@@ -31,14 +31,14 @@
   label.f:first-child{margin-top:0}
   input[type=text],input[type=email]{width:100%;font:inherit;padding:13px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu2);color:var(--ink)}
   input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--ungu);border-color:var(--ungu)}
-  input::placeholder{color:#6b73a6}
+  input::placeholder{color:#a8707a}
   fieldset{border:0;padding:0;margin:22px 0 0}
   legend{font-weight:600;padding:0;margin-bottom:8px}
   .opsi{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--garis);border-radius:10px;margin-bottom:6px;cursor:pointer;background:var(--kartu2)}
-  .opsi:has(input:checked){border-color:var(--emas);background:#2a2650}
+  .opsi:has(input:checked){border-color:var(--emas);background:#5a0c1a}
   .opsi input{accent-color:var(--emas);width:18px;height:18px;margin:0}
   button{font:inherit;cursor:pointer}
-  .utama{width:100%;margin-top:24px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b7bff,#f0c36b);color:#12132b;font-weight:800;font-size:17px}
+  .utama{width:100%;margin-top:24px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#c0334a,#f0c36b);color:#1a0307;font-weight:800;font-size:17px}
   .utama:disabled{opacity:.6}
   .sekunder{width:100%;margin-top:10px;padding:12px;border:1px solid var(--garis);border-radius:12px;background:transparent;color:var(--ink);font-weight:600}
   .err{color:var(--merah);font-weight:600;margin-top:14px;min-height:1.2em}
@@ -46,7 +46,7 @@
   summary{cursor:pointer;font-weight:600;color:var(--emas)}
 
   .tiket{background:var(--kartu);border:1px solid var(--garis);border-radius:20px;overflow:hidden;text-align:center}
-  .tiket-head{padding:22px 16px 18px;background:radial-gradient(ellipse at 50% 120%,#3a2f8f,#1a1f45 70%)}
+  .tiket-head{padding:22px 16px 18px;background:radial-gradient(ellipse at 50% 120%,#7a1426,#3f0610 70%)}
   .tiket-head small{letter-spacing:.28em;font-size:11px;color:var(--emas)}
   .tiket-head h2{margin:6px 0 0;font-family:ui-serif,Georgia,serif;font-size:26px}
   .tiket-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
@@ -57,7 +57,7 @@
   .instansi{color:var(--muted);margin-top:2px;word-break:break-word}
   .kode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.08em;color:var(--emas);margin-top:8px}
   .catatan{font-size:13px;color:var(--muted);padding:0 20px 20px}
-  .info{background:#2a2650;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+  .info{background:#5a0c1a;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -192,16 +192,16 @@ function simpanGambar(){
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const x = c.getContext("2d");
-  x.fillStyle = "#0a0c18"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#1a0307"; x.fillRect(0,0,W,H);
   const g = x.createRadialGradient(W/2, 190, 10, W/2, 190, 420);
-  g.addColorStop(0, "#3a2f8f"); g.addColorStop(1, "#131733");
+  g.addColorStop(0, "#7a1426"); g.addColorStop(1, "#2a050c");
   x.fillStyle = g; x.fillRect(0,0,W,190);
   x.textAlign = "center";
   x.fillStyle = "#f0c36b"; x.font = "600 20px system-ui, sans-serif";
   x.fillText("E-TIKET", W/2, 50);
   x.fillStyle = "#ffffff"; x.font = "700 46px Georgia, serif";
   x.fillText(NAMA_ACARA, W/2, 110);
-  x.fillStyle = "#9aa1cc"; x.font = "400 22px system-ui, sans-serif";
+  x.fillStyle = "#d3a3a8"; x.font = "400 22px system-ui, sans-serif";
   x.fillText("Konser privat · Dome 360", W/2, 150);
   x.fillStyle = "#ffffff"; x.fillRect(135, 225, 430, 430);
   x.drawImage(qrCanvas, 150, 240, 400, 400);
@@ -209,14 +209,14 @@ function simpanGambar(){
   muatTeks(x, tiketAktif.nama, W-80, 44, "700");
   x.fillText(tiketAktif.nama, W/2, 725);
   if(tiketAktif.instansi){
-    x.fillStyle = "#9aa1cc";
+    x.fillStyle = "#d3a3a8";
     muatTeks(x, tiketAktif.instansi, W-80, 28, "400");
     x.fillText(tiketAktif.instansi, W/2, 772);
   }
   x.fillStyle = "#f0c36b";
   x.font = "500 32px ui-monospace, Menlo, Consolas, monospace";
   x.fillText(tiketAktif.id, W/2, 840);
-  x.fillStyle = "#9aa1cc"; x.font = "400 22px system-ui, sans-serif";
+  x.fillStyle = "#d3a3a8"; x.font = "400 22px system-ui, sans-serif";
   x.fillText("Satu QR hanya berlaku untuk satu kali masuk", W/2, 910);
   c.toBlob(blob => {
     const a = document.createElement("a");
